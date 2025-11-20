@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Documentation Sync",
+  "description": "Monitors Python source files (*.py), configuration files (*.yaml, *.toml, requirements.txt), and shell scripts (*.sh) for changes. When these files are edited, automatically asks the agent to update the README.md and any documentation in the docs folder to reflect the changes.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py",
+      "*.yaml",
+      "*.toml",
+      "requirements.txt",
+      "*.sh"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source file has been modified. Please review the changes and update the documentation accordingly:\n\n1. Check if README.md needs updates to reflect the changes\n2. If there are any markdown files in a /docs folder, update those as well\n3. Ensure all documentation accurately reflects the current codebase\n4. Update any relevant API documentation, deployment guides, or technical specifications\n\nFocus on keeping documentation in sync with code changes, including:\n- New features or functionality\n- Changed configurations\n- Updated dependencies\n- Modified deployment procedures\n- API changes"
+  }
+}

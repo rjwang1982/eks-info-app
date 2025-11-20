@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "name": "Code Quality Analyzer",
+  "description": "Monitors source code file changes and provides intelligent suggestions for code improvements including code smells, design patterns, best practices, readability, maintainability, and performance optimizations",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "*.py",
+      "*.js",
+      "*.ts",
+      "*.jsx",
+      "*.tsx",
+      "*.java",
+      "*.go",
+      "*.rb",
+      "*.php",
+      "*.cpp",
+      "*.c",
+      "*.h",
+      "*.cs",
+      "*.swift",
+      "*.kt"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Analyze the modified code in the changed file for potential improvements. Focus on:\n\n1. **Code Smells**: Identify any code smells such as duplicated code, long methods, large classes, excessive parameters, or inappropriate intimacy between classes.\n\n2. **Design Patterns**: Suggest applicable design patterns that could improve the code structure and maintainability.\n\n3. **Best Practices**: Check adherence to language-specific best practices, coding standards, and conventions.\n\n4. **Readability**: Evaluate code clarity, naming conventions, comment quality, and overall code organization.\n\n5. **Maintainability**: Assess how easy the code would be to maintain, modify, and extend in the future.\n\n6. **Performance**: Identify potential performance bottlenecks, inefficient algorithms, or unnecessary computations.\n\n7. **Security**: Look for common security vulnerabilities or unsafe practices.\n\n8. **Error Handling**: Review error handling and edge case coverage.\n\nProvide specific, actionable suggestions with code examples where appropriate. Prioritize suggestions by impact and effort required. Ensure all suggestions maintain the existing functionality of the code."
+  }
+}

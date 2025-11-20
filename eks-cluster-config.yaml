@@ -1,0 +1,53 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-info-app-cluster
+  region: ap-southeast-1
+  version: "1.34"
+
+vpc:
+  cidr: 10.0.0.0/16
+  nat:
+    gateway: HighlyAvailable
+
+iam:
+  withOIDC: true
+
+managedNodeGroups:
+  - name: eks-info-app-nodes
+    instanceType: t4g.medium
+    amiFamily: AmazonLinux2023
+    desiredCapacity: 3
+    minSize: 2
+    maxSize: 6
+    volumeSize: 20
+    volumeType: gp3
+    privateNetworking: true
+    labels:
+      role: application
+      app: eks-info-app
+    tags:
+      k8s.io/cluster-autoscaler/enabled: "true"
+      k8s.io/cluster-autoscaler/eks-info-app-cluster: "owned"
+    iam:
+      withAddonPolicies:
+        autoScaler: true
+        ebs: true
+        efs: true
+        albIngress: true
+        cloudWatch: true
+
+addons:
+  - name: vpc-cni
+    version: latest
+  - name: coredns
+    version: latest
+  - name: kube-proxy
+    version: latest
+  - name: aws-ebs-csi-driver
+    version: latest
+
+cloudWatch:
+  clusterLogging:
+    enableTypes: ["api", "audit", "authenticator"]

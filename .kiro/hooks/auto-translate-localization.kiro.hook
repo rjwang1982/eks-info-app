@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Auto-Translate Localization Files",
+  "description": "Monitors changes to user-facing text content files (JSON, YAML, and other localization files) in the primary language. When changes are detected, automatically identifies new or modified text and generates translations for all configured target languages while maintaining proper context and locale-specific conventions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.json",
+      "**/*.yaml",
+      "**/*.yml",
+      "**/locales/**/*",
+      "**/i18n/**/*",
+      "**/translations/**/*",
+      "**/lang/**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A localization file has been modified. Please analyze the changes and:\n\n1. Identify the primary language content that was added or modified\n2. Detect all target languages that need translations based on the project structure\n3. Generate accurate translations for each target language that:\n   - Maintain the original meaning and context\n   - Follow locale-specific conventions (date formats, number formats, etc.)\n   - Preserve any placeholders, variables, or formatting codes\n   - Respect cultural nuances and idiomatic expressions\n4. Update the corresponding translation files for each target language\n5. Ensure the JSON/YAML structure remains consistent across all language files\n6. Provide a summary of what was translated and which language files were updated\n\nPlease proceed with generating and applying the translations."
+  }
+}
